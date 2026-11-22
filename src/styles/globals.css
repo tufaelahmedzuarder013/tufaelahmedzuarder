@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import './service-details.css';
+
 /* ========================================================================== */
 /* FONT DEFINITIONS: Orlean (Headings) & Aventa (Paragraphs)                 */
 /* ========================================================================== */
@@ -515,101 +517,6 @@ div.btn-circle-icon {
   --brand-ink2: 44 44 58;
   --brand-muted: 106 106 123;
   --brand-muted2: 154 154 171;
-}
-
-:root.dark,
-html.dark,
-.dark,
-body.dark {
-  --bg: #0B0B12;
-  --surface: #171727;
-  --ink: #F3F4FA;
-
-  --brand-bg: 11 11 18;
-  --brand-soft: 17 17 28;
-  --brand-surface: 23 23 38;
-  --brand-ink: 243 244 250;
-  --brand-ink2: 215 216 230;
-  --brand-muted: 156 157 180;
-  --brand-muted2: 112 113 136;
-}
-
-/* Explicit Dark Mode Overrides */
-html.dark body,
-body.dark {
-  background-color: #0B0B12 !important;
-  color: #F3F4FA !important;
-}
-
-html.dark [class*="bg-brand-bg"],
-.dark [class*="bg-brand-bg"] {
-  background-color: #0B0B12 !important;
-}
-
-html.dark [class*="bg-brand-surface"],
-.dark [class*="bg-brand-surface"] {
-  background-color: #171727 !important;
-}
-
-html.dark [class*="bg-brand-soft"],
-.dark [class*="bg-brand-soft"] {
-  background-color: #11111E !important;
-}
-
-html.dark .text-brand-ink,
-.dark .text-brand-ink {
-  color: #F3F4FA !important;
-}
-
-html.dark .text-brand-ink2,
-.dark .text-brand-ink2 {
-  color: #D4D5E8 !important;
-}
-
-html.dark .text-brand-muted,
-.dark .text-brand-muted {
-  color: #9C9DB5 !important;
-}
-
-html.dark .text-brand-muted2,
-.dark .text-brand-muted2 {
-  color: #70718A !important;
-}
-
-html.dark .border-brand-ink\/10,
-.dark .border-brand-ink\/10 {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-html.dark .border-brand-ink\/5,
-.dark .border-brand-ink\/5 {
-  border-color: rgba(255, 255, 255, 0.05) !important;
-}
-
-html.dark .border-brand-ink\/15,
-.dark .border-brand-ink\/15 {
-  border-color: rgba(255, 255, 255, 0.15) !important;
-}
-
-html.dark input,
-html.dark textarea,
-html.dark select,
-.dark input,
-.dark textarea,
-.dark select {
-  background-color: #171727 !important;
-  color: #F3F4FA !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-}
-
-html.dark .shadow-brand-sm,
-.dark .shadow-brand-sm {
-  box-shadow: 0 4px 18px -8px rgba(0, 0, 0, 0.5) !important;
-}
-
-html.dark .shadow-brand,
-.dark .shadow-brand {
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6) !important;
 }
 
 * {

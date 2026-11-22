@@ -139,7 +139,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${orleanFont.variable} ${aventaFont.variable} ${caskoLuxury.variable} ${nclGasdrifo.variable} ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`light ${orleanFont.variable} ${aventaFont.variable} ${caskoLuxury.variable} ${nclGasdrifo.variable} ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script
@@ -147,13 +147,9 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (saved === 'dark' || (!saved && prefersDark)) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
+                  localStorage.removeItem('theme');
+                  document.documentElement.classList.remove('dark');
+                  document.documentElement.classList.add('light');
 
                   var hasSeen = sessionStorage.getItem('hasSeenPreloader');
                   if (!hasSeen) {

@@ -21,25 +21,19 @@ export const uiSlice = createSlice({
   initialState,
   reducers: {
     toggleTheme: (state) => {
-      state.theme = state.theme === "light" ? "dark" : "light";
+      state.theme = "light";
       if (typeof window !== "undefined") {
-        localStorage.setItem("theme", state.theme);
-        if (state.theme === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
+        localStorage.removeItem("theme");
+        document.documentElement.classList.remove("dark");
+        document.documentElement.classList.add("light");
       }
     },
-    setTheme: (state, action: PayloadAction<"light" | "dark">) => {
-      state.theme = action.payload;
+    setTheme: (state) => {
+      state.theme = "light";
       if (typeof window !== "undefined") {
-        localStorage.setItem("theme", state.theme);
-        if (state.theme === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
+        localStorage.removeItem("theme");
+        document.documentElement.classList.remove("dark");
+        document.documentElement.classList.add("light");
       }
     },
     toggleMobileMenu: (state) => {
