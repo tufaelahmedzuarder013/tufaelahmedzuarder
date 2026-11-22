@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Star, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { ServiceItem } from "../types/service.types";
 
 interface ServicesCardsShowcaseSectionProps {
@@ -516,6 +516,15 @@ function ServiceCardItem({
 }
 
 export function ServicesCardsShowcaseSection({ services: _services }: ServicesCardsShowcaseSectionProps = {}) {
+  const [visibleCount, setVisibleCount] = useState(6);
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => prev + 6);
+  };
+
+  const visibleCards = SERVICE_CARDS.slice(0, visibleCount);
+  const hasMore = visibleCount < SERVICE_CARDS.length;
+
   return (
     <section
       className="py-16 sm:py-24 bg-brand-bg relative overflow-hidden"
@@ -534,7 +543,7 @@ export function ServicesCardsShowcaseSection({ services: _services }: ServicesCa
           <div className="flex items-center justify-center gap-3">
             <span className="w-7 h-[1.5px] bg-[#F75B00]/70 rounded-full" />
             <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] text-brand-muted">
-              services ({SERVICE_CARDS.length})
+              services ({visibleCards.length}/{SERVICE_CARDS.length})
             </span>
             <span className="w-7 h-[1.5px] bg-[#F75B00]/70 rounded-full" />
           </div>
@@ -555,12 +564,42 @@ export function ServicesCardsShowcaseSection({ services: _services }: ServicesCa
           </p>
         </motion.div>
 
-        {/* ================= 3-COLUMN SERVICES CARDS GRID (All 14 Services) ================= */}
+        {/* ================= 3-COLUMN SERVICES CARDS GRID ================= */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 lg:gap-9">
-          {SERVICE_CARDS.map((card, idx) => (
+          {visibleCards.map((card, idx) => (
             <ServiceCardItem key={card.id} card={card} index={idx} />
           ))}
         </div>
+
+        {/* ================= LOAD MORE BUTTON ================= */}
+        {hasMore && (
+          <div className="mt-12 sm:mt-16 flex justify-center items-center">
+            <button
+              type="button"
+              onClick={handleLoadMore}
+              className="group/btn relative inline-flex items-center justify-center gap-3 h-[48px] sm:h-[52px] pl-6 sm:pl-8 pr-2.5 sm:pr-3 rounded-full overflow-hidden transition-all duration-300 bg-[#101820] dark:bg-white text-white dark:text-[#101820] hover:bg-gradient-to-r hover:from-[#F75B00] hover:to-[#EFC320] hover:text-white dark:hover:bg-gradient-to-r dark:hover:from-[#F75B00] dark:hover:to-[#EFC320] dark:hover:text-white hover:shadow-xl hover:shadow-[#F75B00]/30 hover:-translate-y-1 active:translate-y-0 cursor-pointer select-none border border-black/10 dark:border-white/10"
+              aria-label="Load more services"
+            >
+              {/* Shine Sweep Highlight */}
+              <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-12 -translate-x-full group-hover/btn:translate-x-[300%] transition-transform duration-1000 ease-in-out pointer-events-none" />
+
+              <span
+                style={{
+                  fontFamily: "var(--font-aventa), 'Aventa', sans-serif",
+                  fontSize: "16px",
+                  fontWeight: 500,
+                }}
+                className="relative z-10 tracking-normal"
+              >
+                Load More
+              </span>
+
+              <span className="relative z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#101820] dark:bg-[#101820] dark:text-white group-hover/btn:bg-white group-hover/btn:text-[#101820] dark:group-hover/btn:bg-white dark:group-hover/btn:text-[#101820] flex items-center justify-center transition-all duration-300 group-hover/btn:scale-110 group-hover/btn:translate-y-0.5 shrink-0 shadow-xs">
+                <ChevronDown className="w-4 h-4 stroke-[2.4]" />
+              </span>
+            </button>
+          </div>
+        )}
 
       </div>
     </section>
