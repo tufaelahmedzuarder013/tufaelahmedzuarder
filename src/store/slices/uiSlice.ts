@@ -28,7 +28,7 @@ export const uiSlice = createSlice({
         document.documentElement.classList.add("light");
       }
     },
-    setTheme: (state) => {
+    setTheme: (state, _action?: PayloadAction<"light" | "dark" | string | undefined>) => {
       state.theme = "light";
       if (typeof window !== "undefined") {
         localStorage.removeItem("theme");

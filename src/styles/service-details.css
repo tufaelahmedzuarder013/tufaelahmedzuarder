@@ -1,5 +1,5 @@
 /* ========================================================================== */
-/* SERVICE DETAILS TEMPLATE STYLES (Based on user's exact design file)        */
+/* SERVICE DETAILS TEMPLATE STYLES (Exact 1:1 matching user's HTML design)    */
 /* ========================================================================== */
 
 .service-detail-page {
@@ -24,23 +24,6 @@
   scroll-padding-top: 105px;
 }
 
-/* Dark Mode Overrides */
-:root.dark .service-detail-page,
-.dark .service-detail-page {
-  --orange: #F75B00;
-  --orange-hover: #E05803;
-  --orange-soft: rgba(247, 91, 0, 0.12);
-  --navy: #0E1620;
-  --ink: #E2E8F0;
-  --muted: #94A3B8;
-  --line: #1E293B;
-  --paper: #0B0E14;
-  --blue-soft: #141A23;
-  --white: #10151E;
-  --green: #2E9E7B;
-  --shadow: 0 16px 44px rgba(0, 0, 0, 0.4);
-}
-
 .service-detail-page * {
   box-sizing: border-box;
 }
@@ -63,7 +46,28 @@
 
 .service-detail-page .container {
   width: min(1216px, calc(100% - 64px));
+  width: 100%;
+  max-width: 1600px;
   margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .service-detail-page .container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .service-detail-page .container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .service-detail-page .container {
+    padding-inline: 3rem;
+  }
 }
 
 .service-detail-page .icon {
@@ -113,9 +117,16 @@
 
 /* Page Head / Breadcrumb Sub-Header */
 .service-detail-page .page-head {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #EFF0F1;
   background: var(--paper);
-  padding: 28px 0 27px;
+  padding: 104px 0 28px;
+  padding: 104px 0 28px;
+}
+
+@media (max-width: 768px) {
+  .service-detail-page .page-head {
+    padding: 88px 0 22px;
+  }
 }
 
 .service-detail-page .breadcrumb {
@@ -144,11 +155,6 @@
   color: #596572;
 }
 
-:root.dark .service-detail-page .breadcrumb strong,
-.dark .service-detail-page .breadcrumb strong {
-  color: #CBD5E1;
-}
-
 .service-detail-page .page-title-row {
   margin-top: 12px;
   display: flex;
@@ -160,14 +166,9 @@
 .service-detail-page .page-title-row h2 {
   font-size: 18px;
   font-weight: 650;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.01em;
   margin: 0;
   color: #222B35;
-}
-
-:root.dark .service-detail-page .page-title-row h2,
-.dark .service-detail-page .page-title-row h2 {
-  color: #F1F5F9;
 }
 
 .service-detail-page .availability {
@@ -220,19 +221,14 @@
 }
 
 .service-detail-page h1 {
-  font-size: clamp(42px, 4.65vw, 66px);
-  line-height: 1.105;
-  letter-spacing: -3.25px;
+  font-size: clamp(40px, 4.2vw, 62px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   font-weight: 750;
   margin: 22px 0 22px;
-  color: #16232F;
-  max-width: 710px;
+  color: #16232F !important;
+  max-width: 860px;
   font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif !important;
-}
-
-:root.dark .service-detail-page h1,
-.dark .service-detail-page h1 {
-  color: #FFFFFF !important;
 }
 
 .service-detail-page h1 .orange {
@@ -243,13 +239,8 @@
   font-size: 16px;
   line-height: 1.87;
   color: #5F6A75;
-  max-width: 660px;
+  max-width: 820px;
   margin-bottom: 25px;
-}
-
-:root.dark .service-detail-page .hero-lead,
-.dark .service-detail-page .hero-lead {
-  color: #94A3B8;
 }
 
 .service-detail-page .hero-points {
@@ -268,11 +259,6 @@
   align-items: center;
   gap: 7px;
   font-weight: 600;
-}
-
-:root.dark .service-detail-page .hero-points li,
-.dark .service-detail-page .hero-points li {
-  color: #CBD5E1;
 }
 
 .service-detail-page .hero-points .icon {
@@ -304,11 +290,6 @@
   transition: color 0.2s;
 }
 
-:root.dark .service-detail-page .simple-link,
-.dark .service-detail-page .simple-link {
-  color: #CBD5E1;
-}
-
 .service-detail-page .simple-link:hover {
   color: var(--orange);
 }
@@ -320,10 +301,10 @@
 /* Framework Flow Box */
 .service-detail-page .framework {
   margin-top: 44px;
-  border: 1px solid var(--line);
+  border: 1px solid #E8EBED;
   border-radius: 15px;
   padding: 22px 26px;
-  background: linear-gradient(110deg, var(--white) 45%, var(--paper) 100%);
+  background: linear-gradient(110deg, #FFF 45%, #FCF9F6 100%);
 }
 
 .service-detail-page .framework-head {
@@ -338,11 +319,6 @@
   font-size: 12px;
   letter-spacing: 0.4px;
   color: #283540;
-}
-
-:root.dark .service-detail-page .framework-head strong,
-.dark .service-detail-page .framework-head strong {
-  color: #E2E8F0;
 }
 
 .service-detail-page .framework-head span {
@@ -366,7 +342,7 @@
 .service-detail-page .node-icon {
   width: 35px;
   height: 35px;
-  background: var(--orange-soft);
+  background: #FFF0E4;
   color: var(--orange);
   border-radius: 9px;
   display: grid;
@@ -384,11 +360,6 @@
   line-height: 1.25;
   display: block;
   color: #2B3741;
-}
-
-:root.dark .service-detail-page .framework-node b,
-.dark .service-detail-page .framework-node b {
-  color: #E2E8F0;
 }
 
 .service-detail-page .framework-node small {
@@ -416,15 +387,10 @@
 
 .service-detail-page .booking-card {
   padding: 30px 30px 24px;
-  border: 1px solid var(--line);
+  border: 1px solid #E9E9EA;
   border-radius: 16px;
-  background: var(--white);
+  background: #fff;
   box-shadow: 0 18px 52px rgba(17, 37, 56, 0.095);
-}
-
-:root.dark .service-detail-page .booking-card,
-.dark .service-detail-page .booking-card {
-  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.5);
 }
 
 .service-detail-page .booking-kicker {
@@ -438,16 +404,11 @@
 
 .service-detail-page .booking-card h3 {
   font-size: 25px;
-  line-height: 1.24;
-  letter-spacing: -0.95px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: #182531;
   margin-bottom: 10px;
   font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif;
-}
-
-:root.dark .service-detail-page .booking-card h3,
-.dark .service-detail-page .booking-card h3 {
-  color: #FFFFFF;
 }
 
 .service-detail-page .booking-subtitle {
@@ -457,17 +418,12 @@
   margin-bottom: 23px;
 }
 
-:root.dark .service-detail-page .booking-subtitle,
-.dark .service-detail-page .booking-subtitle {
-  color: #94A3B8;
-}
-
 .service-detail-page .booking-info {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--orange-soft);
-  border: 1px solid rgba(224, 88, 3, 0.2);
+  background: #FFF5EC;
+  border: 1px solid #FFEBDD;
   border-radius: 8px;
   padding: 11px 12px;
   margin-bottom: 19px;
@@ -485,11 +441,6 @@
   color: #754C32;
 }
 
-:root.dark .service-detail-page .booking-info span,
-.dark .service-detail-page .booking-info span {
-  color: #FDBA74;
-}
-
 .service-detail-page .form-field {
   margin-bottom: 15px;
 }
@@ -502,11 +453,6 @@
   color: #34404C;
 }
 
-:root.dark .service-detail-page .form-field label,
-.dark .service-detail-page .form-field label {
-  color: #CBD5E1;
-}
-
 .service-detail-page .required {
   color: var(--orange);
 }
@@ -514,9 +460,9 @@
 .service-detail-page .form-field input,
 .service-detail-page .form-field select,
 .service-detail-page .form-field textarea {
-  background: var(--white);
+  background: #fff;
   color: #28333F;
-  border: 1px solid var(--line);
+  border: 1px solid #E1E5E8;
   border-radius: 8px;
   outline: 0;
   width: 100%;
@@ -524,16 +470,6 @@
   padding: 0 13px;
   font-size: 12px;
   transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-:root.dark .service-detail-page .form-field input,
-:root.dark .service-detail-page .form-field select,
-:root.dark .service-detail-page .form-field textarea,
-.dark .service-detail-page .form-field input,
-.dark .service-detail-page .form-field select,
-.dark .service-detail-page .form-field textarea {
-  color: #F1F5F9;
-  background: #0E131B;
 }
 
 .service-detail-page .form-field input::placeholder,
@@ -557,11 +493,6 @@
   padding-right: 30px;
 }
 
-:root.dark .service-detail-page .form-field select,
-.dark .service-detail-page .form-field select {
-  color: #CBD5E1;
-}
-
 .service-detail-page .form-field textarea {
   height: 76px;
   padding: 12px 13px;
@@ -582,68 +513,6 @@
   margin-top: 3px;
 }
 
-.service-detail-page .form-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  justify-content: center;
-  font-size: 10px;
-  line-height: 1.5;
-  color: #9AA3AC;
-  margin: 12px 0 0;
-  text-align: center;
-}
-
-.service-detail-page .form-note .icon {
-  width: 13px;
-  height: 13px;
-}
-
-.service-detail-page .consultation-note {
-  margin-top: 14px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--paper);
-  padding: 15px 18px;
-}
-
-.service-detail-page .consultation-note b {
-  font-size: 12px;
-  color: #24313C;
-}
-
-:root.dark .service-detail-page .consultation-note b,
-.dark .service-detail-page .consultation-note b {
-  color: #E2E8F0;
-}
-
-.service-detail-page .consultation-note ul {
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 9px;
-  margin: 12px 0 0;
-}
-
-.service-detail-page .consultation-note li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 11px;
-  color: #68747F;
-}
-
-:root.dark .service-detail-page .consultation-note li,
-.dark .service-detail-page .consultation-note li {
-  color: #94A3B8;
-}
-
-.service-detail-page .consultation-note li svg {
-  width: 15px;
-  height: 15px;
-  color: #3C9C7B;
-}
-
 /* Details Column */
 .service-detail-page .details {
   grid-area: details;
@@ -653,7 +522,7 @@
 
 .service-detail-page .divider {
   height: 1px;
-  background: var(--line);
+  background: #E9EBED;
   margin: 13px 0 58px;
 }
 
@@ -662,7 +531,7 @@
 }
 
 .service-detail-page .section + .section {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #ECEEEF;
   padding-top: 58px;
 }
 
@@ -679,17 +548,12 @@
 .service-detail-page .section h2 {
   font-size: 33px;
   line-height: 1.29;
-  letter-spacing: -1.42px;
-  color: #1B2935;
+  letter-spacing: -0.01em;
+  color: #1B2935 !important;
   font-weight: 720;
   margin-bottom: 15px;
-  max-width: 650px;
+  max-width: 840px;
   font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif !important;
-}
-
-:root.dark .service-detail-page .section h2,
-.dark .service-detail-page .section h2 {
-  color: #FFFFFF !important;
 }
 
 .service-detail-page .section-intro {
@@ -697,12 +561,7 @@
   line-height: 1.85;
   color: #6C7781;
   margin-bottom: 27px;
-  max-width: 690px;
-}
-
-:root.dark .service-detail-page .section-intro,
-.dark .service-detail-page .section-intro {
-  color: #94A3B8;
+  max-width: 860px;
 }
 
 /* 6 Service Tiles Grid */
@@ -713,10 +572,10 @@
 }
 
 .service-detail-page .service-tile {
-  border: 1px solid var(--line);
+  border: 1px solid #E8EBED;
   border-radius: 13px;
   padding: 23px 21px 20px;
-  background: var(--white);
+  background: #fff;
   min-height: 178px;
   transition: border-color 0.2s, transform 0.2s;
 }
@@ -731,7 +590,7 @@
   height: 39px;
   display: grid;
   place-items: center;
-  background: var(--orange-soft);
+  background: #FFF1E6;
   color: var(--orange);
   border-radius: 10px;
   margin-bottom: 17px;
@@ -743,34 +602,25 @@
 }
 
 .service-detail-page .service-tile h3 {
-  font-size: 13.5px;
+  font-size: 18px;
+  font-weight: 400;
   color: #283540;
-  margin-bottom: 8px;
-  letter-spacing: -0.2px;
-  font-weight: 700;
-}
-
-:root.dark .service-detail-page .service-tile h3,
-.dark .service-detail-page .service-tile h3 {
-  color: #F1F5F9;
+  margin-bottom: 10px;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
 }
 
 .service-detail-page .service-tile p {
-  font-size: 11.5px;
+  font-size: 16px;
   color: #7B858F;
-  line-height: 1.7;
+  line-height: 1.6;
   margin: 0;
-}
-
-:root.dark .service-detail-page .service-tile p,
-.dark .service-detail-page .service-tile p {
-  color: #94A3B8;
 }
 
 /* Outcomes Box */
 .service-detail-page .outcomes {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: #F8FAFB;
+  border: 1px solid #E9EEF0;
   border-radius: 15px;
   padding: 26px 29px;
   margin-top: 28px;
@@ -778,15 +628,10 @@
 
 .service-detail-page .outcomes h3 {
   font-size: 14px;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.01em;
   margin-bottom: 18px;
   color: #263541;
   font-weight: 700;
-}
-
-:root.dark .service-detail-page .outcomes h3,
-.dark .service-detail-page .outcomes h3 {
-  color: #F1F5F9;
 }
 
 .service-detail-page .outcomes-list {
@@ -806,11 +651,6 @@
   font-size: 12px;
   line-height: 1.55;
   font-weight: 500;
-}
-
-:root.dark .service-detail-page .outcomes-list li,
-.dark .service-detail-page .outcomes-list li {
-  color: #CBD5E1;
 }
 
 .service-detail-page .outcomes-list svg {
@@ -842,7 +682,7 @@
   top: 45px;
   bottom: 4px;
   width: 1px;
-  background: var(--line);
+  background: #E6E8EA;
 }
 
 .service-detail-page .step-number {
@@ -852,7 +692,7 @@
   display: grid;
   place-items: center;
   background: var(--orange-soft);
-  border: 1px solid rgba(224, 88, 3, 0.2);
+  border: 1px solid #FCE4D2;
   color: var(--orange);
   font-size: 12px;
   font-weight: 800;
@@ -871,30 +711,21 @@
   font-weight: 700;
 }
 
-:root.dark .service-detail-page .step-copy h3,
-.dark .service-detail-page .step-copy h3 {
-  color: #F1F5F9;
-}
-
 .service-detail-page .step-copy p {
   font-size: 12.5px;
   color: #74808A;
   line-height: 1.76;
   margin: 0;
   max-width: 580px;
-}
-
-:root.dark .service-detail-page .step-copy p,
-.dark .service-detail-page .step-copy p {
-  color: #94A3B8;
+  max-width: 740px;
 }
 
 /* Who It's For Box */
 .service-detail-page .who-box {
   border-radius: 15px;
-  background: linear-gradient(112deg, var(--paper), var(--white));
+  background: linear-gradient(112deg, #FCF5EF, #FFF9F4);
   padding: 27px 31px;
-  border: 1px solid var(--line);
+  border: 1px solid #F8E5D9;
   position: relative;
   overflow: hidden;
 }
@@ -906,7 +737,7 @@
   bottom: -90px;
   width: 230px;
   height: 230px;
-  background: radial-gradient(circle, rgba(224, 88, 3, 0.12), transparent 70%);
+  background: radial-gradient(circle, #F5DCC8, transparent 70%);
   opacity: 0.6;
   pointer-events: none;
 }
@@ -918,11 +749,6 @@
   font-weight: 700;
 }
 
-:root.dark .service-detail-page .who-box h3,
-.dark .service-detail-page .who-box h3 {
-  color: #F1F5F9;
-}
-
 .service-detail-page .who-box p {
   font-size: 12.5px;
   line-height: 1.85;
@@ -932,19 +758,14 @@
   z-index: 1;
 }
 
-:root.dark .service-detail-page .who-box p,
-.dark .service-detail-page .who-box p {
-  color: #94A3B8;
-}
-
 /* FAQ List */
 .service-detail-page .faq-list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #EAECED;
   margin-top: 27px;
 }
 
 .service-detail-page .faq-list details {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #EAECED;
   padding: 19px 0;
 }
 
@@ -955,14 +776,10 @@
   gap: 16px;
   cursor: pointer;
   list-style: none;
-  font-size: 13px;
+  font-size: 18px;
   color: #25323C;
-  font-weight: 680;
-}
-
-:root.dark .service-detail-page .faq-list summary,
-.dark .service-detail-page .faq-list summary {
-  color: #F1F5F9;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .service-detail-page .faq-list summary::-webkit-details-marker {
@@ -985,19 +802,14 @@
 .service-detail-page .faq-list details p {
   margin: 14px 36px 0 0;
   color: #6B7781;
-  font-size: 12.5px;
-  line-height: 1.85;
-}
-
-:root.dark .service-detail-page .faq-list details p,
-.dark .service-detail-page .faq-list details p {
-  color: #94A3B8;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 /* Final CTA Section */
 .service-detail-page .final-cta {
   margin-top: 0;
-  background: var(--navy);
+  background: #1A2834;
   color: #fff;
   overflow: hidden;
   position: relative;
@@ -1009,7 +821,7 @@
   width: 350px;
   height: 350px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(224, 88, 3, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(224, 88, 3, 0.21), transparent 70%);
   right: 2%;
   top: -140px;
   pointer-events: none;
@@ -1031,10 +843,10 @@
 
 .service-detail-page .cta-inner h2 {
   font-size: 33px;
-  letter-spacing: -1.4px;
+  letter-spacing: -0.01em;
   line-height: 1.22;
   margin-bottom: 12px;
-  max-width: 610px;
+  max-width: 780px;
   color: #fff !important;
   font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif !important;
 }
@@ -1067,13 +879,6 @@
 
 .service-detail-page .message.show {
   display: block;
-}
-
-:root.dark .service-detail-page .message,
-.dark .service-detail-page .message {
-  background: rgba(36, 130, 103, 0.15);
-  border-color: rgba(36, 130, 103, 0.35);
-  color: #4ADE80;
 }
 
 /* ========================================================================== */
@@ -1148,6 +953,7 @@
   }
   .service-detail-page .page-head {
     padding: 21px 0 20px;
+    padding: 84px 0 20px;
   }
   .service-detail-page .page-title-row h2 {
     font-size: 15px;
@@ -1166,6 +972,8 @@
     font-size: 43px;
     letter-spacing: -2.25px;
     line-height: 1.14;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
     margin: 20px 0;
   }
   .service-detail-page .hero-lead {
@@ -1232,6 +1040,7 @@
   .service-detail-page .section h2 {
     font-size: 29px;
     letter-spacing: -1.15px;
+    letter-spacing: -0.01em;
   }
   .service-detail-page .section-intro {
     font-size: 13px;
@@ -1267,4 +1076,3 @@
     margin-top: 23px;
   }
 }
-

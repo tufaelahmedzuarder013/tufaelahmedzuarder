@@ -6,14 +6,12 @@ import {
   ChevronRight,
   ArrowRight,
   CheckCircle2,
-  Check,
   Target,
   Search,
   Layers,
   BarChart3,
   TrendingUp,
   ShieldCheck,
-  Lock,
   Plus,
   Code2,
 } from "lucide-react";
@@ -351,32 +349,12 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
                   Send Booking Request <ArrowRight className="icon" style={{ width: 16, height: 16 }} />
                 </button>
 
-                <p className="form-note">
-                  <Lock className="icon" /> Confidential &amp; secure. I typically reply within 24 hours.
-                </p>
-
                 {submitted && (
                   <div className="message show" role="status" aria-live="polite">
                     {statusMessage}
                   </div>
                 )}
               </form>
-            </div>
-
-            {/* Consultation Note */}
-            <div className="consultation-note">
-              <b>What we&apos;ll talk about</b>
-              <ul>
-                <li>
-                  <Check className="icon" /> Your current product &amp; engineering goals
-                </li>
-                <li>
-                  <Check className="icon" /> Architecture &amp; technical opportunities
-                </li>
-                <li>
-                  <Check className="icon" /> Recommended timeline, scope &amp; next steps
-                </li>
-              </ul>
             </div>
           </div>
         </aside>
