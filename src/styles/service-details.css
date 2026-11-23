@@ -851,11 +851,12 @@
   font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif !important;
 }
 
+.service-detail-page .final-cta p,
 .service-detail-page .cta-inner p {
-  color: #AAB5BF;
-  font-size: 13px;
-  margin: 0;
-  line-height: 1.6;
+  color: #CBD5E1 !important;
+  font-size: 16px !important;
+  margin: 0 !important;
+  line-height: 1.6 !important;
 }
 
 .service-detail-page .cta-inner .btn {

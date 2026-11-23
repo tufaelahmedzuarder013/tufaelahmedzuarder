@@ -134,20 +134,27 @@ export function CtaBanner({
       if (onSend) {
         await onSend(messagePayload);
       } else {
-        // Submit directly to internal /api/contact route
-        const res = await fetch("/api/contact", {
+        const res = await fetch("https://formsubmit.co/ajax/tufaela012@gmail.com", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
           body: JSON.stringify({
-            name: messagePayload.name,
-            email: messagePayload.email,
-            projectType: messagePayload.services.join(", ") || "General Inquiry",
-            message: `${messagePayload.company ? `[Company: ${messagePayload.company}] ` : ""}${messagePayload.phone ? `[Phone: ${messagePayload.phone}] ` : ""}${messagePayload.message}`,
+            _subject: "New Project Inquiry from CTA Banner",
+            _template: "table",
+            _captcha: "false",
+            Name: messagePayload.name,
+            Company: messagePayload.company || "N/A",
+            Email: messagePayload.email,
+            Phone: messagePayload.phone || "N/A",
+            Services: messagePayload.services.join(", ") || "General Inquiry",
+            Message: messagePayload.message,
           }),
         });
 
         if (!res.ok) {
-          throw new Error("Failed to send message via API");
+          throw new Error("Failed to send message via FormSubmit");
         }
       }
 
@@ -231,10 +238,13 @@ export function CtaBanner({
             ref={formRef}
             data-cta-form
             onSubmit={handleSubmit}
-            action={`mailto:${email}`}
-            method="post"
-            encType="text/plain"
+            action="https://formsubmit.co/tufaela012@gmail.com"
+            method="POST"
           >
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_subject" value="New Project Inquiry from CTA Banner" />
+            <input type="hidden" name="selectedServices" value={selectedServices.join(", ")} />
             <fieldset
               className="mdx-get-started__fields"
               data-cta-fields

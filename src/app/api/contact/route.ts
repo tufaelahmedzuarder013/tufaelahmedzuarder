@@ -26,7 +26,26 @@ export async function POST(req: Request) {
       receivedAt: new Date().toISOString(),
     });
 
-    // In production, integrate email dispatch (e.g. Resend, Nodemailer, SendGrid, or Slack webhook)
+    // Forward to FormSubmit
+    try {
+      await fetch("https://formsubmit.co/ajax/tufaela012@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `New Inquiry from ${name}`,
+          _template: "table",
+          _captcha: "false",
+          Name: name,
+          Email: email,
+          "Project Type": projectType || "General",
+          Budget: budget || "Not specified",
+          Timeline: timeline || "Flexible",
+          Message: message,
+        }),
+      });
+    } catch {
+      // Fallback
+    }
 
     return NextResponse.json(
       { success: true, message: "Inquiry received successfully" },

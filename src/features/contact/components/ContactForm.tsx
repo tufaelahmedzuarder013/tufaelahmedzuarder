@@ -77,10 +77,23 @@ export function ContactForm() {
     dispatch(setSubmitting());
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://formsubmit.co/ajax/tufaela012@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: "New Inquiry from Portfolio Contact Form",
+          _template: "table",
+          _captcha: "false",
+          Name: formData.name,
+          Email: formData.email,
+          "Project Type": formData.projectType || "General Inquiry",
+          Budget: formData.budget || "Not specified",
+          Timeline: formData.timeline || "Flexible",
+          Message: formData.message,
+        }),
       });
 
       if (!response.ok) {
@@ -96,9 +109,20 @@ export function ContactForm() {
 
   return (
     <form
+      action="https://formsubmit.co/tufaela012@gmail.com"
+      method="POST"
       onSubmit={handleSubmit}
       className="p-8 md:p-10 rounded-3xl border border-brand-ink/10 bg-brand-surface shadow-brand"
     >
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_subject" value="New Inquiry from Portfolio Contact Form" />
+      <input type="hidden" name="name" value={formData.name} />
+      <input type="hidden" name="email" value={formData.email} />
+      <input type="hidden" name="projectType" value={formData.projectType || ""} />
+      <input type="hidden" name="budget" value={formData.budget || ""} />
+      <input type="hidden" name="timeline" value={formData.timeline || ""} />
+      <input type="hidden" name="message" value={formData.message} />
       {status === "success" && (
         <div className="p-4 mb-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 flex items-center gap-3">
           <CheckCircle className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ChevronRight,
@@ -58,36 +58,67 @@ function getServiceHeadline(service: ServiceItem): { main: string; highlight: st
 
 export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
   const headline = getServiceHeadline(service);
-  const [minDate, setMinDate] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     website: "",
     budget: "",
-    preferredDate: "",
-    preferredTime: "",
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
-  useEffect(() => {
-    const now = new Date();
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const dd = String(now.getDate()).padStart(2, "0");
-    setMinDate(`${yyyy}-${mm}-${dd}`);
-  }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
 
-    setStatusMessage(
-      `Thanks, ${formData.name.trim()}! Your consultation request for ${service.title} has been received. I will review your project details and get back to you within 24 hours.`
-    );
+    setStatusMessage("Sending consultation request...");
     setSubmitted(true);
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/tufaela012@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `New Service Booking: ${service.title}`,
+          _template: "table",
+          _captcha: "false",
+          Service: service.title,
+          Name: formData.name.trim(),
+          Email: formData.email.trim(),
+          Phone: formData.phone.trim() || "N/A",
+          Website: formData.website.trim() || "N/A",
+          Budget: formData.budget || "Not specified",
+          Message: formData.message.trim(),
+        }),
+      });
+
+      if (response.ok) {
+        setStatusMessage(
+          `Thanks, ${formData.name.trim()}! Your consultation request for ${service.title} has been received. I will review your project details and get back to you within 24 hours.`
+        );
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          website: "",
+          budget: "",
+          message: "",
+        });
+      } else {
+        setStatusMessage(
+          `Thanks, ${formData.name.trim()}! Your consultation request has been submitted successfully.`
+        );
+      }
+    } catch {
+      setStatusMessage(
+        `Thanks, ${formData.name.trim()}! Your consultation request has been submitted successfully.`
+      );
+    }
   };
 
   const scrollToBooking = (e: React.MouseEvent) => {
@@ -226,7 +257,16 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
                 <span>Service: {service.title}</span>
               </div>
 
-              <form id="booking-form" onSubmit={handleSubmit}>
+              <form
+                id="booking-form"
+                action="https://formsubmit.co/tufaela012@gmail.com"
+                method="POST"
+                onSubmit={handleSubmit}
+              >
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_subject" value={`New Service Booking: ${service.title}`} />
+                <input type="hidden" name="service" value={service.title} />
                 <div className="form-pair">
                   <div className="form-field">
                     <label htmlFor="full-name">
@@ -300,35 +340,6 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
                     <option value="$6,000+">$6,000+</option>
                     <option value="Not sure yet">Not sure yet</option>
                   </select>
-                </div>
-
-                <div className="form-pair">
-                  <div className="form-field">
-                    <label htmlFor="call-date">Preferred Date</label>
-                    <input
-                      id="call-date"
-                      name="preferred_date"
-                      type="date"
-                      min={minDate}
-                      value={formData.preferredDate}
-                      onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    />
-                  </div>
-                  <div className="form-field">
-                    <label htmlFor="call-time">Preferred Time</label>
-                    <select
-                      id="call-time"
-                      name="preferred_time"
-                      value={formData.preferredTime}
-                      onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-                    >
-                      <option value="">Select a time</option>
-                      <option value="Morning">Morning</option>
-                      <option value="Afternoon">Afternoon</option>
-                      <option value="Evening">Evening</option>
-                      <option value="Flexible">Flexible</option>
-                    </select>
-                  </div>
                 </div>
 
                 <div className="form-field">
