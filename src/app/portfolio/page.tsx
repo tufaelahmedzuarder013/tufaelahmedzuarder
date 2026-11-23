@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { PageBanner } from "@/components/layout/PageBanner";
+import { PortfolioHeroSection } from "@/features/portfolio/components/PortfolioHeroSection";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { MetricsTicker } from "@/features/home/components/MetricsTicker";
 import { CtaBanner } from "@/features/home/components/CtaBanner";
@@ -19,19 +19,11 @@ export const metadata: Metadata = constructMetadata({
 export default function PortfolioPage() {
   return (
     <>
-      <PageBanner
-        title="My"
-        highlightText="Portfolio"
-        description="A curated collection of recent work — each project balances speed, aesthetics, and clean code."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Portfolio", href: "/portfolio" },
-        ]}
-      />
+      <PortfolioHeroSection />
 
       <MetricsTicker />
 
-      <Section>
+      <Section id="projects">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Eyebrow align="center">{"// All Projects"}</Eyebrow>
