@@ -203,13 +203,19 @@ export function GsapAnimationProvider({ children }: GsapAnimationProviderProps) 
       });
     }
 
-    const onWindowLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onWindowLoad);
-    window.addEventListener("resize", onWindowLoad);
+    let resizeTimer: NodeJS.Timeout | null = null;
+    const onWindowResize = () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+
+    window.addEventListener("resize", onWindowResize, { passive: true });
 
     return () => {
-      window.removeEventListener("load", onWindowLoad);
-      window.removeEventListener("resize", onWindowLoad);
+      if (resizeTimer) clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onWindowResize);
       refreshTimers.forEach(clearTimeout);
       triggers.forEach((t) => t.kill());
       processedElements.forEach((el) => {

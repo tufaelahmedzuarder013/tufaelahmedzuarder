@@ -7,11 +7,17 @@ import StoreProvider from "@/store/StoreProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { Footer } from "@/components/layout/Footer";
+import dynamic from "next/dynamic";
 import { CustomCursor } from "@/components/animation/CustomCursor";
-import { SplashCursor } from "@/components/animation/SplashCursor";
 import { Preloader } from "@/components/animation/Preloader";
 import { GsapAnimationProvider } from "@/components/providers/GsapAnimationProvider";
 import { constructMetadata } from "@/lib/seo";
+
+const SplashCursor = dynamic(
+  () =>
+    import("@/components/animation/SplashCursor").then((m) => m.SplashCursor),
+  { ssr: false }
+);
 
 const orleanFont = localFont({
   src: [

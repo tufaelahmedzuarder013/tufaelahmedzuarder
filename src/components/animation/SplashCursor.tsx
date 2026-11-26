@@ -58,6 +58,11 @@ export function SplashCursor({
   const animationFrameId = useRef<number | null>(null);
 
   useEffect(() => {
+    // Disable heavy WebGL fluid calculations on touch/mobile devices or low-end pointers
+    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) {
+      return;
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -900,6 +905,17 @@ export function SplashCursor({
     initFramebuffers();
     let lastUpdateTime = Date.now();
     let colorUpdateTimer = 0.0;
+    let idleFrames = 0;
+    let isRunning = false;
+
+    function wakeUp() {
+      idleFrames = 0;
+      if (!isRunning && isActive) {
+        isRunning = true;
+        lastUpdateTime = Date.now();
+        animationFrameId.current = requestAnimationFrame(updateFrame);
+      }
+    }
 
     function updateFrame() {
       if (!isActive) return;
@@ -909,6 +925,21 @@ export function SplashCursor({
       applyInputs();
       step(dt);
       render(null);
+
+      const hasActivePointer = pointers.some((p) => p.moved || p.down);
+      if (hasActivePointer) {
+        idleFrames = 0;
+      } else {
+        idleFrames++;
+      }
+
+      // Automatically sleep after fluid settles (~60 frames) to eliminate CPU/GPU usage when mouse is idle
+      if (idleFrames > 60) {
+        isRunning = false;
+        animationFrameId.current = null;
+        return;
+      }
+
       animationFrameId.current = requestAnimationFrame(updateFrame);
     }
 
@@ -1298,6 +1329,7 @@ export function SplashCursor({
     }
 
     function handleMouseDown(e: MouseEvent) {
+      wakeUp();
       const pointer = pointers[0];
       const posX = scaleByPixelRatio(e.clientX);
       const posY = scaleByPixelRatio(e.clientY);
@@ -1307,6 +1339,7 @@ export function SplashCursor({
 
     let firstMouseMoveHandled = false;
     function handleMouseMove(e: MouseEvent) {
+      wakeUp();
       const pointer = pointers[0];
       const posX = scaleByPixelRatio(e.clientX);
       const posY = scaleByPixelRatio(e.clientY);
@@ -1350,7 +1383,7 @@ export function SplashCursor({
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("touchend", handleTouchEnd, { passive: true });
 
-    updateFrame();
+    wakeUp();
 
     return () => {
       isActive = false;

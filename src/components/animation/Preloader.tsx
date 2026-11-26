@@ -5,9 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 export function Preloader() {
+  const [mounted, setMounted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
-  const [shouldRender, setShouldRender] = useState(true);
+  const [shouldRender, setShouldRender] = useState(false);
   const [typedCount, setTypedCount] = useState(0);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -255,6 +256,7 @@ export function Preloader() {
 
   // Main lifecycle
   useEffect(() => {
+    setMounted(true);
     const hasSeen = sessionStorage.getItem("hasSeenPreloader");
     if (hasSeen) {
       document.documentElement.classList.remove("is-preloading");
@@ -296,7 +298,7 @@ export function Preloader() {
     window.addEventListener("pointerdown", unlockAudio, { once: true });
     window.addEventListener("keydown", unlockAudio, { once: true });
 
-    // Typing animation starts at ~300ms and reveals letter-by-letter left to right
+    // Typing animation starts immediately and reveals snappy letter-by-letter
     let typingTimer: NodeJS.Timeout | null = null;
     const startTypingTimeout = setTimeout(() => {
       let currentCount = 0;
@@ -306,12 +308,12 @@ export function Preloader() {
         if (currentCount >= totalCharacters) {
           if (typingTimer) clearInterval(typingTimer);
         }
-      }, 68);
-    }, 300);
+      }, 16);
+    }, 50);
 
-    // Progress counter 0 -> 100
+    // Super-fast progress counter 0 -> 100 (~520ms total)
     const startTime = Date.now();
-    const duration = 2800;
+    const duration = 520;
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -324,9 +326,9 @@ export function Preloader() {
         playFinalChime();
         setTimeout(() => {
           finishPreloader();
-        }, 380);
+        }, 60);
       }
-    }, 28);
+    }, 20);
 
     return () => {
       clearInterval(interval);
@@ -343,7 +345,7 @@ export function Preloader() {
     };
   }, [startAmbientMusic, speakVoice, playFinalChime, finishPreloader, totalCharacters]);
 
-  if (!shouldRender) return null;
+  if (!mounted || !shouldRender) return null;
 
   // Door transition animation easing curve (heavy luxury cinematic feel)
   const doorTransition = {
@@ -482,10 +484,9 @@ export function Preloader() {
                             <span
                               key={`space-${wIdx}`}
                               className="inline-block w-[0.28em]"
+                              aria-hidden="true"
                               style={{ opacity: isSpaceVisible ? 1 : 0 }}
-                            >
-                              &nbsp;
-                            </span>
+                            />
                           );
                         })()}
                       </span>

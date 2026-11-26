@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 @import './service-details.css';
+@import './portfolio-hero.css';
 
 /* ========================================================================== */
 /* FONT DEFINITIONS: Orlean (Headings) & Aventa (Paragraphs)                 */
