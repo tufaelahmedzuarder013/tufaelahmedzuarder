@@ -1,142 +1,156 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+/* ========================================================================== */
+/* PORTFOLIO HERO SECTION STYLES                                              */
+/* Scoped under .pfh-hero with high specificity so globals.css p/h1 rules     */
+/* cannot override card, subtitle, or title typography.                       */
+/* ========================================================================== */
 
 .pfh-hero {
   width: 100%;
   overflow: hidden;
   background: #FAF9F7;
-  color: #101010;
+  color: #101820;
   font-family: var(--font-aventa), 'Aventa', var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  padding-top: 82px;
+  padding-top: 84px;
   border-bottom: 1px solid #EDEDEB;
 }
 
-.pfh-hero *, .pfh-hero *::before, .pfh-hero *::after {
+.pfh-hero *,
+.pfh-hero *::before,
+.pfh-hero *::after {
   box-sizing: border-box;
 }
 
-.pfh-stage {
+.pfh-hero .pfh-stage {
   position: relative;
-  width: min(100%, 1160px);
+  width: min(100%, 1180px);
   aspect-ratio: 1114 / 725;
   margin-inline: auto;
   overflow: hidden;
 }
 
-.pfh-intro {
+/* Central Intro */
+.pfh-hero .pfh-intro {
   position: absolute;
   z-index: 4;
-  inset: 2.8% 10% auto;
+  inset: 3% 12% auto;
   text-align: center;
 }
 
-.pfh-title {
-  margin: 0;
-  font-family: 'Instrument Serif', var(--font-orlean), 'Orlean', Georgia, serif !important;
-  font-size: clamp(44px, 5.8vw, 74px);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
-  color: #111111;
+.pfh-hero h1.pfh-title {
+  margin: 0 !important;
+  font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif !important;
+  font-size: clamp(38px, 4.9vw, 64px) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.08 !important;
+  color: #101820 !important;
 }
 
-.pfh-title span, .pfh-title em {
+.pfh-hero h1.pfh-title span,
+.pfh-hero h1.pfh-title em {
   display: block;
   white-space: nowrap;
 }
 
-.pfh-title span {
-  font-style: normal;
-  color: #111111;
+.pfh-hero h1.pfh-title span {
+  font-style: normal !important;
+  color: #101820 !important;
 }
 
-.pfh-title em {
-  font-family: 'Instrument Serif', var(--font-orlean), 'Orlean', Georgia, serif !important;
-  font-weight: 400;
-  font-style: italic;
-  color: #111111;
+.pfh-hero h1.pfh-title em {
+  font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  color: #101820 !important;
 }
 
-.pfh-subtitle {
-  margin: 14px auto 0;
-  color: #6E7175;
+.pfh-hero p.pfh-subtitle {
+  margin: 14px auto 0 !important;
+  color: #64748B !important;
   font-family: var(--font-aventa), 'Aventa', var(--font-plus-jakarta-sans), sans-serif !important;
-  font-size: clamp(12px, 1.15vw, 14.5px);
-  line-height: 1.42;
-  max-width: 560px;
-  font-weight: 400;
+  font-size: clamp(13px, 1.15vw, 15.5px) !important;
+  line-height: 1.48 !important;
+  letter-spacing: 0.01em !important;
+  max-width: 580px !important;
+  font-weight: 400 !important;
 }
 
-.pfh-actions {
+.pfh-hero .pfh-actions {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
-.pfh-primaryButton, .pfh-secondaryButton {
+.pfh-hero .pfh-primaryButton,
+.pfh-hero .pfh-secondaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 38px;
+  min-height: 40px;
   padding: 0 20px;
   border-radius: 999px;
-  font-family: var(--font-aventa), 'Aventa', system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
+  font-family: var(--font-aventa), 'Aventa', system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em !important;
   text-decoration: none;
   white-space: nowrap;
   transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
-.pfh-primaryButton {
-  border: 1px solid #111111;
-  background: #111111;
+.pfh-hero .pfh-primaryButton {
+  border: 1px solid #101820;
+  background: #101820;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 14px rgba(16, 24, 32, 0.14);
 }
 
-.pfh-primaryButton:hover {
+.pfh-hero .pfh-primaryButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 20px rgba(16, 24, 32, 0.2);
 }
 
-.pfh-secondaryButton {
+.pfh-hero .pfh-secondaryButton {
   border: 1px solid #E5E5E2;
   background: rgba(255, 255, 255, 0.92);
-  color: #111111 !important;
+  color: #101820 !important;
   backdrop-filter: blur(10px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-.pfh-secondaryButton:hover {
+.pfh-hero .pfh-secondaryButton:hover {
   background: #FFFFFF;
   border-color: #D6D6D2;
   transform: translateY(-2px);
 }
 
-.pfh-primaryButton:focus-visible, .pfh-secondaryButton:focus-visible {
+.pfh-hero .pfh-primaryButton:focus-visible,
+.pfh-hero .pfh-secondaryButton:focus-visible {
   outline: 2px solid #7A7A7A;
   outline-offset: 3px;
 }
 
-.pfh-playIcon {
+.pfh-hero .pfh-playIcon {
   display: inline-grid;
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   place-items: center;
   padding-left: 2px;
   border-radius: 50%;
-  background: #111111;
+  background: #101820;
   color: #FFFFFF;
   font-size: 7px;
   line-height: 1;
   flex-shrink: 0;
 }
 
-.pfh-connectors {
+/* Connector Lines */
+.pfh-hero .pfh-connectors {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -152,16 +166,16 @@
   to { transform: rotate(360deg); }
 }
 
-.pfh-badge {
+/* Circular Revolving Badge */
+.pfh-hero .pfh-badge {
   position: absolute;
   z-index: 4;
-  top: 8.5%;
-  right: 5.5%;
-  width: 6.8%;
-  min-width: 64px;
+  top: 8%;
+  right: 5%;
+  width: clamp(62px, 6.6%, 78px);
 }
 
-.pfh-badge svg {
+.pfh-hero .pfh-badge svg {
   display: block;
   width: 100%;
   overflow: visible;
@@ -169,122 +183,133 @@
   transform-origin: center;
 }
 
-.pfh-badge text {
-  font-family: var(--font-aventa), 'Aventa', Arial, sans-serif;
-  font-size: 7px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  fill: #111111;
+.pfh-hero .pfh-badge text {
+  font-family: var(--font-aventa), 'Aventa', Arial, sans-serif !important;
+  font-size: 7px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.6px !important;
+  fill: #101820;
 }
 
-.pfh-badgeStar {
-  fill: #111111;
-  stroke: #111111;
+.pfh-hero .pfh-badgeStar {
+  fill: #101820;
+  stroke: #101820;
   stroke-width: 0.6;
 }
 
-.pfh-leftCard, .pfh-rightCard {
+/* Floating Glass Cards */
+.pfh-hero .pfh-leftCard,
+.pfh-hero .pfh-rightCard {
   position: absolute;
   z-index: 3;
-  width: 17%;
-  min-width: 176px;
-  max-width: 204px;
-  padding: 16px 18px;
+  width: clamp(182px, 17.5%, 214px);
+  padding: 16px 18px 18px;
   border: 1px solid #ECECE8;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.024);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.035);
   backdrop-filter: blur(14px);
+  overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.pfh-leftCard {
-  top: 19%;
-  left: 5.5%;
+.pfh-hero .pfh-leftCard {
+  top: 20%;
+  left: 4.5%;
   transform: rotate(-5deg);
 }
 
-.pfh-leftCard:hover {
+.pfh-hero .pfh-leftCard:hover {
   transform: translateY(-3px) rotate(-3deg);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.055);
 }
 
-.pfh-rightCard {
+.pfh-hero .pfh-rightCard {
   top: 30%;
-  right: 6%;
+  right: 5%;
   transform: rotate(6deg);
 }
 
-.pfh-rightCard:hover {
+.pfh-hero .pfh-rightCard:hover {
   transform: translateY(-3px) rotate(4deg);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.055);
 }
 
-.pfh-soundIcon {
+.pfh-hero .pfh-soundIcon {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   place-items: center;
   border-radius: 50%;
   background: #F4F4F0;
-  color: #111111;
+  color: #101820;
 }
 
-.pfh-soundIcon svg {
+.pfh-hero .pfh-soundIcon svg {
   width: 18px;
   height: 18px;
 }
 
-.pfh-cardTitle {
-  margin: 11px 0 0;
-  font-family: var(--font-aventa), 'Aventa', Arial, sans-serif;
-  font-size: clamp(11.5px, 1.1vw, 13.5px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: #111111;
-  white-space: nowrap;
+.pfh-hero p.pfh-cardTitle {
+  margin: 12px 0 0 !important;
+  font-family: var(--font-orlean), 'Orlean', var(--font-space-grotesk), sans-serif !important;
+  font-size: clamp(13.5px, 1.2vw, 15.5px) !important;
+  font-weight: 500 !important;
+  line-height: 1.28 !important;
+  letter-spacing: 0.01em !important;
+  color: #101820 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
 }
 
-.pfh-cardText {
-  margin: 6px 0 0;
-  color: #7A7A7A;
-  font-family: var(--font-aventa), 'Aventa', Arial, sans-serif;
-  font-size: clamp(9px, 0.85vw, 11px);
-  line-height: 1.35;
-  white-space: nowrap;
+.pfh-hero p.pfh-cardText {
+  margin: 7px 0 0 !important;
+  color: #6B7280 !important;
+  font-family: var(--font-aventa), 'Aventa', Arial, sans-serif !important;
+  font-size: clamp(10.5px, 0.92vw, 12px) !important;
+  font-weight: 400 !important;
+  line-height: 1.42 !important;
+  letter-spacing: 0.01em !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
 }
 
-.pfh-cardAvatars, .pfh-trustAvatars {
+.pfh-hero .pfh-cardAvatars,
+.pfh-hero .pfh-trustAvatars {
   background-image: url("/portfolio-hero-reference.png");
   background-repeat: no-repeat;
   background-size: 1114px 701px;
 }
 
-.pfh-cardAvatars {
+.pfh-hero .pfh-cardAvatars {
   width: 77px;
   height: 29px;
   background-position: -902px -240px;
   border-radius: 20px;
 }
 
-.pfh-trust {
+/* Bottom Left Trust Indicator */
+.pfh-hero .pfh-trust {
   position: absolute;
   z-index: 3;
-  top: 74%;
-  left: 4.8%;
-  color: #7A7A7A;
+  top: 73%;
+  left: 4.5%;
+  max-width: 210px;
+  color: #64748B;
   font-family: var(--font-aventa), 'Aventa', Arial, sans-serif;
-  font-size: clamp(10px, 1.1vw, 12.5px);
-  line-height: 1.25;
 }
 
-.pfh-trust p {
-  margin: 8px 0 8px;
-  color: #7A7A7A;
+.pfh-hero .pfh-trust p {
+  margin: 8px 0 10px !important;
+  color: #64748B !important;
+  font-family: var(--font-aventa), 'Aventa', Arial, sans-serif !important;
+  font-size: clamp(11px, 1.05vw, 13px) !important;
+  font-weight: 400 !important;
+  line-height: 1.38 !important;
+  letter-spacing: 0.01em !important;
 }
 
-.pfh-dash {
+.pfh-hero .pfh-dash {
   display: inline-block;
   width: 20px;
   height: 1px;
@@ -292,63 +317,67 @@
   vertical-align: middle;
 }
 
-.pfh-trustAvatars {
+.pfh-hero .pfh-trustAvatars {
   width: 105px;
   height: 31px;
   background-position: -52px -565px;
   border-radius: 20px;
 }
 
-.pfh-note {
+/* Bottom Right Note */
+.pfh-hero .pfh-note {
   position: absolute;
   z-index: 3;
-  top: 77%;
-  right: 5.5%;
-  color: #7A7A7A;
+  top: 76%;
+  right: 5%;
+  color: #64748B;
   font-family: var(--font-aventa), 'Aventa', Arial, sans-serif;
-  font-size: clamp(10px, 1.05vw, 12px);
-  line-height: 1.25;
 }
 
-.pfh-noteStar {
+.pfh-hero .pfh-noteStar {
   display: block;
-  margin: 0 0 8px 36px;
-  color: #111111;
+  margin: 0 0 8px 34px;
+  color: #101820;
   font-size: 20px;
   line-height: 1;
 }
 
-.pfh-note p {
-  margin: 0;
-  color: #7A7A7A;
+.pfh-hero .pfh-note p {
+  margin: 0 !important;
+  color: #64748B !important;
+  font-family: var(--font-aventa), 'Aventa', Arial, sans-serif !important;
+  font-size: clamp(11px, 1.05vw, 13px) !important;
+  font-weight: 400 !important;
+  line-height: 1.38 !important;
+  letter-spacing: 0.01em !important;
 }
 
-.pfh-note .pfh-dash {
+.pfh-hero .pfh-note .pfh-dash {
   margin-right: 10px;
   vertical-align: 4px;
 }
 
-.pfh-noteIndent {
-  padding-left: 31px;
-  color: #111111;
-  font-weight: 500;
+.pfh-hero .pfh-noteIndent {
+  padding-left: 30px;
+  color: #101820 !important;
+  font-weight: 500 !important;
 }
 
 /* Central Artwork Clipping */
-.pfh-visual {
+.pfh-hero .pfh-visual {
   position: absolute;
   z-index: 2;
   left: 25.1346%;
-  top: 45%;
+  top: 44.5%;
   width: 49.3716%;
-  height: 55%;
+  height: 55.5%;
   overflow: hidden;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 
-.pfh-referenceImage {
+.pfh-hero .pfh-referenceImage {
   position: absolute;
   display: block;
   max-width: none;
@@ -358,158 +387,199 @@
   top: -77.919%;
 }
 
-@media (max-width: 900px) {
+/* Tablet & Small Desktop */
+@media (max-width: 960px) {
   .pfh-hero {
     padding-top: 76px;
   }
 
-  .pfh-stage {
-    min-height: 860px;
+  .pfh-hero .pfh-stage {
+    min-height: 850px;
     aspect-ratio: auto;
   }
 
-  .pfh-intro {
+  .pfh-hero .pfh-intro {
     inset: 28px 5% auto;
   }
 
-  .pfh-title {
-    font-size: clamp(40px, 9vw, 62px);
-    line-height: 0.96;
+  .pfh-hero h1.pfh-title {
+    font-size: clamp(36px, 7.6vw, 54px) !important;
+    line-height: 1.08 !important;
   }
 
-  .pfh-subtitle {
-    max-width: 360px;
-    margin: 18px auto 0;
-    font-size: 13px;
-    line-height: 1.4;
+  .pfh-hero p.pfh-subtitle {
+    max-width: 420px !important;
+    margin: 16px auto 0 !important;
+    font-size: 13.5px !important;
+    line-height: 1.48 !important;
   }
 
-  .pfh-desktopBreak {
+  .pfh-hero .pfh-desktopBreak {
     display: none;
   }
 
-  .pfh-actions {
+  .pfh-hero .pfh-actions {
     margin-top: 18px;
   }
 
-  .pfh-primaryButton, .pfh-secondaryButton {
+  .pfh-hero .pfh-primaryButton,
+  .pfh-hero .pfh-secondaryButton {
     min-height: 40px;
-    font-size: 12px;
+    font-size: 12.5px !important;
   }
 
-  .pfh-badge {
+  .pfh-hero .pfh-badge {
     top: 18px;
     right: 4%;
     width: 50px;
     opacity: 0.85;
   }
 
-  .pfh-connectors {
+  .pfh-hero .pfh-connectors {
     display: none;
   }
 
-  .pfh-leftCard, .pfh-rightCard {
-    width: 165px;
-    min-width: 165px;
-    padding: 14px 16px;
+  .pfh-hero .pfh-leftCard,
+  .pfh-hero .pfh-rightCard {
+    width: calc(46% - 8px);
+    max-width: 196px;
+    min-width: 0;
+    padding: 14px 15px 16px;
     border-radius: 18px;
   }
 
-  .pfh-leftCard {
-    top: 310px;
-    left: 5%;
+  .pfh-hero .pfh-leftCard {
+    top: 300px;
+    left: 4%;
   }
 
-  .pfh-rightCard {
-    top: 315px;
-    right: 5%;
+  .pfh-hero .pfh-rightCard {
+    top: 308px;
+    right: 4%;
   }
 
-  .pfh-cardTitle {
-    font-size: 12.5px;
+  .pfh-hero p.pfh-cardTitle {
+    font-size: 13.5px !important;
+    line-height: 1.28 !important;
   }
 
-  .pfh-cardText {
-    font-size: 10px;
+  .pfh-hero p.pfh-cardText {
+    font-size: 11px !important;
+    line-height: 1.38 !important;
   }
 
-  .pfh-trust {
+  .pfh-hero .pfh-trust {
     top: 480px;
-    left: 5%;
-    font-size: 11px;
+    left: 4%;
   }
 
-  .pfh-note {
-    top: 490px;
-    right: 5%;
-    font-size: 11px;
+  .pfh-hero .pfh-trust p {
+    font-size: 11.5px !important;
   }
 
-  .pfh-noteStar {
+  .pfh-hero .pfh-note {
+    top: 488px;
+    right: 4%;
+  }
+
+  .pfh-hero .pfh-note p {
+    font-size: 11.5px !important;
+  }
+
+  .pfh-hero .pfh-noteStar {
     font-size: 18px;
   }
 
-  .pfh-visual {
+  .pfh-hero .pfh-visual {
     left: 50%;
     top: auto;
     bottom: 0;
-    width: min(100%, 500px);
+    width: min(100%, 480px);
     height: auto;
     aspect-ratio: 550 / 394;
     transform: translateX(-50%);
   }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
-  .pfh-stage {
-    min-height: 890px;
+  .pfh-hero .pfh-stage {
+    min-height: 840px;
   }
 
-  .pfh-title {
-    font-size: 36px;
+  .pfh-hero h1.pfh-title {
+    font-size: clamp(30px, 8.6vw, 38px) !important;
+    line-height: 1.1 !important;
   }
 
-  .pfh-leftCard, .pfh-rightCard {
-    width: 148px;
-    min-width: 148px;
-    padding: 12px;
+  .pfh-hero p.pfh-subtitle {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
   }
 
-  .pfh-leftCard {
-    top: 330px;
-    left: 4%;
+  .pfh-hero .pfh-actions {
+    gap: 8px;
   }
 
-  .pfh-rightCard {
-    top: 335px;
-    right: 4%;
+  .pfh-hero .pfh-primaryButton,
+  .pfh-hero .pfh-secondaryButton {
+    padding: 0 15px;
+    min-height: 38px;
+    font-size: 12px !important;
   }
 
-  .pfh-cardTitle {
-    font-size: 11.5px;
+  .pfh-hero .pfh-leftCard,
+  .pfh-hero .pfh-rightCard {
+    width: calc(47% - 6px);
+    padding: 12px 13px 14px;
+    border-radius: 16px;
   }
 
-  .pfh-cardText {
-    font-size: 9.5px;
+  .pfh-hero .pfh-leftCard {
+    top: 295px;
+    left: 3.5%;
+    transform: rotate(-3deg);
   }
 
-  .pfh-trust {
-    top: 505px;
-    left: 4%;
+  .pfh-hero .pfh-rightCard {
+    top: 303px;
+    right: 3.5%;
+    transform: rotate(3deg);
   }
 
-  .pfh-note {
-    top: 515px;
-    right: 4%;
+  .pfh-hero p.pfh-cardTitle {
+    margin-top: 9px !important;
+    font-size: 12.5px !important;
+  }
+
+  .pfh-hero p.pfh-cardText {
+    margin-top: 5px !important;
+    font-size: 10.5px !important;
+  }
+
+  .pfh-hero .pfh-trust {
+    top: 470px;
+    left: 3.5%;
+    max-width: 170px;
+  }
+
+  .pfh-hero .pfh-trust p,
+  .pfh-hero .pfh-note p {
+    font-size: 10.5px !important;
+  }
+
+  .pfh-hero .pfh-note {
+    top: 478px;
+    right: 3.5%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pfh-primaryButton, .pfh-secondaryButton {
+  .pfh-hero .pfh-primaryButton,
+  .pfh-hero .pfh-secondaryButton {
     transition: none;
   }
-  .pfh-badge svg {
+  .pfh-hero .pfh-badge svg {
     animation: none;
   }
 }
-

@@ -13,7 +13,12 @@ export function PortfolioHeroSection() {
   };
 
   return (
-    <section className="pfh-hero" aria-labelledby="portfolio-hero-title" suppressHydrationWarning>
+    <section
+      className="pfh-hero"
+      aria-labelledby="portfolio-hero-title"
+      data-no-gsap="true"
+      suppressHydrationWarning
+    >
       <div className="pfh-stage" suppressHydrationWarning>
         {/* Curving Architectural Connector Lines */}
         <svg className="pfh-connectors" viewBox="0 0 1114 701" preserveAspectRatio="none" aria-hidden="true">
@@ -23,11 +28,11 @@ export function PortfolioHeroSection() {
 
         {/* Central Intro Headline & Actions */}
         <div className="pfh-intro" suppressHydrationWarning>
-          <h1 id="portfolio-hero-title" className="pfh-title" suppressHydrationWarning>
+          <h1 id="portfolio-hero-title" className="pfh-title" data-no-gsap="true" suppressHydrationWarning>
             <span>Architectural code</span>
             <em>engineered to scale.</em>
           </h1>
-          <p className="pfh-subtitle" suppressHydrationWarning>
+          <p className="pfh-subtitle" data-no-gsap="true" suppressHydrationWarning>
             Full-stack engineering, high-performance web systems,
             <br className="pfh-desktopBreak" /> and bespoke UI/UX design systems crafted for high-growth businesses.
           </p>
@@ -63,29 +68,29 @@ export function PortfolioHeroSection() {
               <path d="M4 10v4M7 8v8M10 5v14M13 8v8M16 10v4M19 11v2" />
             </svg>
           </div>
-          <p className="pfh-cardTitle" suppressHydrationWarning>
+          <p className="pfh-cardTitle" data-no-gsap="true" suppressHydrationWarning>
             Turn vision<br />into scalable code.
           </p>
-          <p className="pfh-cardText" suppressHydrationWarning>
-            Clean architecture, CI/CD<br />and sub-second speed.
+          <p className="pfh-cardText" data-no-gsap="true" suppressHydrationWarning>
+            Clean architecture,<br />CI/CD and fast load.
           </p>
         </div>
 
         {/* Floating Right Card */}
         <div className="pfh-rightCard" suppressHydrationWarning>
           <div className="pfh-cardAvatars" aria-hidden="true"></div>
-          <p className="pfh-cardTitle" suppressHydrationWarning>
+          <p className="pfh-cardTitle" data-no-gsap="true" suppressHydrationWarning>
             Intuitive UI,<br />any screen.
           </p>
-          <p className="pfh-cardText" suppressHydrationWarning>
-            Bespoke design systems<br />crafted for conversion.
+          <p className="pfh-cardText" data-no-gsap="true" suppressHydrationWarning>
+            Design systems built<br />for conversion.
           </p>
         </div>
 
         {/* Floating Trust Indicator (Bottom Left) */}
         <div className="pfh-trust" suppressHydrationWarning>
           <span className="pfh-dash" aria-hidden="true"></span>
-          <p suppressHydrationWarning>
+          <p data-no-gsap="true" suppressHydrationWarning>
             Trusted by founders and<br />engineering teams globally.
           </p>
           <div className="pfh-trustAvatars" aria-hidden="true"></div>
@@ -94,7 +99,7 @@ export function PortfolioHeroSection() {
         {/* Floating Note (Bottom Right) */}
         <div className="pfh-note" suppressHydrationWarning>
           <span className="pfh-noteStar" aria-hidden="true">✦</span>
-          <p suppressHydrationWarning>
+          <p data-no-gsap="true" suppressHydrationWarning>
             <span className="pfh-dash" aria-hidden="true"></span>Zero tech debt.<br />
             <span className="pfh-noteIndent">Maximum scale.</span>
           </p>

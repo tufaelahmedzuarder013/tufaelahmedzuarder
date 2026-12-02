@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ArrowRight, Download, Github, Linkedin, Twitter, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { GenerativeTree } from "@/components/ui/generative-tree";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { TreeHangingSocials } from "./TreeHangingSocials";
 
 const ROLES = [
@@ -30,6 +31,12 @@ const MARQUEE_ITEMS = [
 
 export function HeroSection() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -106,16 +113,18 @@ export function HeroSection() {
         {/* DESKTOP VERSION (lg: and above) - 100% UNCHANGED & EXACT ORIGINAL LAYOUT */}
         {/* ========================================================================= */}
         <div className="hidden lg:flex flex-col justify-between flex-1 w-full pointer-events-none">
-          {/* Generative Tree Canvas in background at z-0 */}
+          {/* Generative Tree Canvas in background at z-0 (single active viewport instance) */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[900px] h-[660px] pointer-events-none z-0 flex items-center justify-center overflow-visible select-none">
-            <GenerativeTree
-              transparent={true}
-              size={1.08}
-              particleAmount={0}
-              speed={1}
-              opacity={0.96}
-              className="w-full h-full relative pointer-events-none"
-            />
+            {mounted && isDesktop && (
+              <GenerativeTree
+                transparent={true}
+                size={1.08}
+                particleAmount={0}
+                speed={1}
+                opacity={0.96}
+                className="w-full h-full relative pointer-events-none"
+              />
+            )}
           </div>
 
           {/* Hanging Social Cards in dedicated z-30 container so cards are 100% clickable */}
@@ -298,14 +307,16 @@ export function HeroSection() {
 
           {/* 2ND: Tree & Hanging Social Cards (comfortably proportioned height and subtle margin) */}
           <div className="relative w-full max-w-[340px] sm:max-w-[390px] h-[265px] sm:h-[295px] flex items-center justify-center pointer-events-none select-none -my-2 sm:-my-1 z-20 overflow-visible">
-            <GenerativeTree
-              transparent={true}
-              size={1.08}
-              particleAmount={0}
-              speed={1}
-              opacity={0.96}
-              className="w-full h-full relative pointer-events-none"
-            />
+            {mounted && !isDesktop && (
+              <GenerativeTree
+                transparent={true}
+                size={1.08}
+                particleAmount={0}
+                speed={1}
+                opacity={0.96}
+                className="w-full h-full relative pointer-events-none"
+              />
+            )}
             {/* Hanging cards placed with pointer-events-auto cards */}
             <TreeHangingSocials />
           </div>

@@ -70,27 +70,12 @@ const aventaFont = localFont({
   src: [
     {
       path: "./fonts/Aventa-LightPERSONALUSEONLY.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "./fonts/Aventa-LightPERSONALUSEONLY.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/Aventa-LightPERSONALUSEONLY.otf",
-      weight: "500",
+      weight: "300 500",
       style: "normal",
     },
     {
       path: "./fonts/Aventa-LightItallicPERSONALUSEONLY.otf",
-      weight: "300",
-      style: "italic",
-    },
-    {
-      path: "./fonts/Aventa-LightItallicPERSONALUSEONLY.otf",
-      weight: "400",
+      weight: "300 500",
       style: "italic",
     },
   ],
@@ -101,12 +86,6 @@ const aventaFont = localFont({
 const caskoLuxury = localFont({
   src: "./fonts/CaskoLuxuryDemo-Regular.otf",
   variable: "--font-casko-luxury",
-  display: "swap",
-});
-
-const nclGasdrifo = localFont({
-  src: "./fonts/NCLGasdrifo-Demo.otf",
-  variable: "--font-ncl-gasdrifo",
   display: "swap",
 });
 
@@ -145,7 +124,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`light ${orleanFont.variable} ${aventaFont.variable} ${caskoLuxury.variable} ${nclGasdrifo.variable} ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`light ${orleanFont.variable} ${aventaFont.variable} ${caskoLuxury.variable} ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script

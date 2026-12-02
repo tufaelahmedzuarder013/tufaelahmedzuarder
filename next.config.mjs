@@ -19,12 +19,7 @@ const nextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: [
-      "lucide-react",
-      "gsap",
-      "framer-motion",
-      "lenis",
-    ],
+    optimizePackageImports: ["lucide-react"],
   },
 };
 

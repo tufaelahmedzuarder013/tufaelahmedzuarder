@@ -1,8 +1,18 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import dynamic from "next/dynamic";
+import { ArrowUpRight } from "lucide-react";
 import { ServiceItem } from "../types/service.types";
-import { ServiceLiveShowcase } from "./ServiceLiveShowcase";
+
+const ServiceLiveShowcase = dynamic(
+  () => import("./ServiceLiveShowcase").then((m) => m.ServiceLiveShowcase),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[320px] sm:h-[360px] rounded-2xl bg-neutral-100/70 animate-pulse" />
+    ),
+  }
+);
 
 interface ServiceListCardProps {
   service: ServiceItem;

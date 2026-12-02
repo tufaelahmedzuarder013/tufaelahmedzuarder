@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useAppDispatch } from "@/store/hooks";
@@ -9,8 +10,12 @@ import { setIsScrolled } from "@/store/slices/uiSlice";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { MusicWaveToggle } from "../ui/MusicWaveToggle";
 import { TazLogo } from "../ui/TazLogo";
-import { FullMenuOverlay } from "./FullMenuOverlay";
 import { cn } from "@/lib/utils";
+
+const FullMenuOverlay = dynamic(
+  () => import("./FullMenuOverlay").then((m) => m.FullMenuOverlay),
+  { ssr: false }
+);
 
 export function Navbar() {
   const pathname = usePathname();
@@ -18,6 +23,7 @@ export function Navbar() {
   const scrollY = useScrollPosition();
 
   const [fullMenuOpen, setFullMenuOpen] = useState(false);
+  const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
   const isScrolled = scrollY > 25;
 
   useEffect(() => {
@@ -105,7 +111,10 @@ export function Navbar() {
             {/* Staggered 2-Bar Menu Toggle Button (Exact borderless mdx.so Image 1 design) */}
             <button
               type="button"
-              onClick={() => setFullMenuOpen(true)}
+              onClick={() => {
+                setHasOpenedMenu(true);
+                setFullMenuOpen(true);
+              }}
               aria-label="Open navigation menu"
               title="Open navigation menu"
               className="w-9 h-9 sm:w-10 sm:h-10 flex flex-col justify-center items-center gap-[5px] sm:gap-[5.5px] group cursor-pointer shrink-0 pointer-events-auto bg-transparent border-0 p-1.5 focus:outline-hidden touch-manipulation"
@@ -119,11 +128,13 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Fullscreen Navigation Overlay Rendered outside header */}
-      <FullMenuOverlay
-        isOpen={fullMenuOpen}
-        onClose={() => setFullMenuOpen(false)}
-      />
+      {/* Fullscreen Navigation Overlay lazily loaded on first open */}
+      {(hasOpenedMenu || fullMenuOpen) && (
+        <FullMenuOverlay
+          isOpen={fullMenuOpen}
+          onClose={() => setFullMenuOpen(false)}
+        />
+      )}
     </>
   );
 }

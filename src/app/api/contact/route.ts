@@ -15,47 +15,38 @@ export async function POST(req: Request) {
 
     const { name, email, projectType, budget, timeline, message } = parsed.data;
 
-    // Log the inquiry on the server
-    console.log("New Project Inquiry Received:", {
-      name,
-      email,
-      projectType,
-      budget,
-      timeline,
-      message,
-      receivedAt: new Date().toISOString(),
+    // Forward validated inquiry to FormSubmit without logging sensitive PII
+    const upstreamRes = await fetch("https://formsubmit.co/ajax/tufaela012@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `New Inquiry from ${name}`,
+        _template: "table",
+        _captcha: "false",
+        Name: name,
+        Email: email,
+        "Project Type": projectType || "General",
+        Budget: budget || "Not specified",
+        Timeline: timeline || "Flexible",
+        Message: message,
+      }),
     });
 
-    // Forward to FormSubmit
-    try {
-      await fetch("https://formsubmit.co/ajax/tufaela012@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `New Inquiry from ${name}`,
-          _template: "table",
-          _captcha: "false",
-          Name: name,
-          Email: email,
-          "Project Type": projectType || "General",
-          Budget: budget || "Not specified",
-          Timeline: timeline || "Flexible",
-          Message: message,
-        }),
-      });
-    } catch {
-      // Fallback
+    if (!upstreamRes.ok) {
+      return NextResponse.json(
+        { error: "Unable to deliver inquiry right now. Please try again later." },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json(
       { success: true, message: "Inquiry received successfully" },
       { status: 200 }
     );
-  } catch (error) {
-    console.error("Error processing contact form:", error);
+  } catch {
     return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
+      { error: "Invalid request payload" },
+      { status: 400 }
     );
   }
 }
