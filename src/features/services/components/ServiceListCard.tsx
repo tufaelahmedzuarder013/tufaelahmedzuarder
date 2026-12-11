@@ -16,10 +16,9 @@ const ServiceLiveShowcase = dynamic(
 
 interface ServiceListCardProps {
   service: ServiceItem;
-  priority?: boolean;
 }
 
-export function ServiceListCard({ service, priority = false }: ServiceListCardProps) {
+export function ServiceListCard({ service }: ServiceListCardProps) {
   return (
     <div className="relative rounded-[30px] sm:rounded-[36px] bg-white dark:bg-[#11211C] border border-brand-ink/10 dark:border-white/10 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.12)] dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.75)] overflow-hidden transition-all duration-500 hover:border-[#F75B00]/50 group">
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">

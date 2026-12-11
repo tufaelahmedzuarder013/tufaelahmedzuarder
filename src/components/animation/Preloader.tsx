@@ -337,10 +337,11 @@ export function Preloader() {
       window.removeEventListener("pointerdown", unlockAudio);
       window.removeEventListener("keydown", unlockAudio);
       if (typingTimer) clearInterval(typingTimer);
-      if (audioCtxRef.current) {
-        try {
-          audioCtxRef.current.close();
-        } catch {}
+      const ctx = audioCtxRef.current;
+      audioCtxRef.current = null;
+      if (ctx && ctx.state !== "closed") {
+        // close() returns a promise that rejects if the context is already closed
+        ctx.close().catch(() => {});
       }
     };
   }, [startAmbientMusic, speakVoice, playFinalChime, finishPreloader, totalCharacters]);

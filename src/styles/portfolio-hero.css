@@ -572,6 +572,93 @@
     top: 478px;
     right: 3.5%;
   }
+
+  /* Decorative badge collides with the headline on small screens */
+  .pfh-hero .pfh-badge {
+    display: none;
+  }
+
+  /* Let card copy wrap naturally instead of breaking on forced line breaks */
+  .pfh-hero p.pfh-cardText br {
+    display: none;
+  }
+}
+
+/* Mobile & tablet: stack the hero in normal flow instead of absolute pixel positions */
+@media (max-width: 960px) {
+  .pfh-hero .pfh-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+    min-height: 0;
+    aspect-ratio: auto;
+    width: 100%;
+    padding: 0 16px 28px;
+    overflow: hidden;
+  }
+
+  .pfh-hero .pfh-badge,
+  .pfh-hero .pfh-connectors,
+  .pfh-hero .pfh-noteStar {
+    display: none;
+  }
+
+  .pfh-hero .pfh-intro {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    padding-top: 28px;
+  }
+
+  .pfh-hero .pfh-leftCard,
+  .pfh-hero .pfh-rightCard,
+  .pfh-hero .pfh-trust,
+  .pfh-hero .pfh-note {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .pfh-hero .pfh-leftCard,
+  .pfh-hero .pfh-rightCard {
+    padding: 14px 14px 16px;
+  }
+
+  .pfh-hero .pfh-trust,
+  .pfh-hero .pfh-note {
+    padding-top: 4px;
+  }
+
+  .pfh-hero .pfh-leftCard { grid-column: 1; }
+  .pfh-hero .pfh-rightCard { grid-column: 2; }
+  .pfh-hero .pfh-trust { grid-column: 1; }
+  .pfh-hero .pfh-note { grid-column: 2; }
+
+  .pfh-hero .pfh-visual {
+    position: relative;
+    grid-column: 1 / -1;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    transform: none;
+    margin-top: 8px;
+  }
+
+  .pfh-hero .pfh-referenceImage {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import {
-  Terminal,
   AlertCircle,
   CheckCircle2,
   Sparkles,
@@ -10,12 +9,9 @@ import {
   Palette,
   Gauge,
   Zap,
-  Flame,
   Code2,
   Check,
   RefreshCw,
-  Coffee,
-  CheckCheck,
   Smartphone,
   Layers,
   Rocket,
@@ -24,13 +20,6 @@ import {
   FileText,
   Award,
   TrendingUp,
-  Activity,
-  ShieldCheck,
-  BarChart3,
-  Sliders,
-  ArrowUpRight,
-  Eye,
-  CreditCard,
 } from "lucide-react";
 
 interface ServiceLiveShowcaseProps {
@@ -38,7 +27,7 @@ interface ServiceLiveShowcaseProps {
   title: string;
 }
 
-export function ServiceLiveShowcase({ slug, title }: ServiceLiveShowcaseProps) {
+export function ServiceLiveShowcase({ slug }: ServiceLiveShowcaseProps) {
   return (
     <div className="w-full max-w-[520px] select-none bg-transparent">
       <div className="relative rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0D1815] border border-brand-ink/10 dark:border-white/10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6)] overflow-hidden transition-all duration-300">

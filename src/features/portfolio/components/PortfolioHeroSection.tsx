@@ -72,7 +72,7 @@ export function PortfolioHeroSection() {
             Turn vision<br />into scalable code.
           </p>
           <p className="pfh-cardText" data-no-gsap="true" suppressHydrationWarning>
-            Clean architecture,<br />CI/CD and fast load.
+            Clean architecture, <br />CI/CD and fast load.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export function PortfolioHeroSection() {
             Intuitive UI,<br />any screen.
           </p>
           <p className="pfh-cardText" data-no-gsap="true" suppressHydrationWarning>
-            Design systems built<br />for conversion.
+            Design systems built <br />for conversion.
           </p>
         </div>
 

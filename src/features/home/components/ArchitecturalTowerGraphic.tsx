@@ -311,7 +311,7 @@ export function ArchitecturalTowerGraphic({ activeStepIndex }: ArchitecturalTowe
                   <g>
                     <rect x="300" y={floor.yTop} width="80" height={floor.height} fill="url(#tower-core-gradient)" stroke="#334155" strokeWidth="1" />
                     {/* Server Rack Status LED Blinks */}
-                    {[320, 340, 360].map((ledX, i) => (
+                    {[320, 340, 360].map((ledX) => (
                       <g key={ledX}>
                         <circle cx={ledX} cy={floor.yTop + 25} r="2" fill="#38BDF8" />
                         <circle cx={ledX} cy={floor.yTop + 45} r="2" fill="#F75B00" />

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Briefcase, Award, Sparkles } from "lucide-react";
+import { Code2, Briefcase, Sparkles } from "lucide-react";
 import { SkillsMatrix } from "./SkillsMatrix";
 import { CareerTimeline } from "./CareerTimeline";
 

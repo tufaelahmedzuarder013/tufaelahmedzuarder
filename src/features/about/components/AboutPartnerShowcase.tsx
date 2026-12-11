@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
+import { RawStyle } from "@/components/ui/RawStyle";
 
 type LogoMark = "circle" | "hourglass" | "rings" | "split";
 export type AboutLogo = {
@@ -136,12 +137,12 @@ export default function AboutSection({
           </ul>}
         </div>
 
-        <style>{`
+        <RawStyle css={`
   @font-face { font-family: "About Inter"; src: url(${JSON.stringify(asset("/fonts/inter-latin-400-normal.woff2"))}) format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
   @font-face { font-family: "About Inter"; src: url(${JSON.stringify(asset("/fonts/inter-latin-700-normal.woff2"))}) format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
   @font-face { font-family: "About Editorial"; src: url(${JSON.stringify(asset("/fonts/instrument-serif-latin-400-normal.woff2"))}) format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
-        `}</style>
-        <style>{ABOUT_SECTION_CSS}</style>
+        `} />
+        <RawStyle css={ABOUT_SECTION_CSS} />
       </section>
     </div>
   );

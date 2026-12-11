@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { RawStyle } from "@/components/ui/RawStyle";
 
 const TECH_PARTNERS = [
   "Next.js 14",
@@ -56,7 +57,7 @@ export function ServicesTechMarquee() {
         </div>
       </div>
 
-      <style>{`
+      <RawStyle css={`
         @keyframes infiniteMarqueeAnimation {
           0% {
             transform: translate3d(0, 0, 0);
@@ -71,7 +72,7 @@ export function ServicesTechMarquee() {
           will-change: transform;
           animation: infiniteMarqueeAnimation 42s linear infinite;
         }
-      `}</style>
+      `} />
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { RawStyle } from "@/components/ui/RawStyle";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search, Palette, Code2, Rocket, ArrowRight } from "lucide-react";
@@ -198,7 +199,7 @@ export function AboutProcessSection() {
         </div>
       </div>
 
-      <style>{`
+      <RawStyle css={`
         .about-process-section .process-main-title {
           font-family: var(--font-orlean), 'Orlean', sans-serif !important;
           font-size: 30px !important;
@@ -230,7 +231,7 @@ export function AboutProcessSection() {
           line-height: 1.55 !important;
           letter-spacing: 0.01em !important;
         }
-      `}</style>
+      `} />
     </section>
   );
 }

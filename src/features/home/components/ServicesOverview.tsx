@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { ArrowUpRight, Sparkles, Layers } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
@@ -84,10 +83,7 @@ export function ServicesOverview() {
                 zIndex: 10 + idx,
               }}
             >
-              <ServiceListCard
-                service={service}
-                priority={idx === 0}
-              />
+              <ServiceListCard service={service} />
             </div>
           ))}
         </div>

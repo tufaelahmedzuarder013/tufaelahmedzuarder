@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Mail, X } from "lucide-react";
 import { MusicWaveToggle } from "../ui/MusicWaveToggle";
 import { TazLogo } from "../ui/TazLogo";
+import { RawStyle } from "@/components/ui/RawStyle";
 import { SITE_CONFIG } from "@/lib/constants";
 
 type FullMenuOverlayProps = { isOpen: boolean; onClose: () => void };
@@ -125,7 +126,7 @@ export function FullMenuOverlay({ isOpen, onClose }: FullMenuOverlayProps) {
         timerRef.current = null;
       }
     };
-  }, [isOpen]);
+  }, [isOpen, mounted]);
 
   useEffect(() => {
     if (isOpen) {
@@ -452,7 +453,7 @@ export function FullMenuOverlay({ isOpen, onClose }: FullMenuOverlayProps) {
         </div>
       </dialog>
 
-      <style>{MENU_STYLES}</style>
+      <RawStyle css={MENU_STYLES} />
     </>,
     document.body
   );

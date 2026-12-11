@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useId, useRef, type CSSProperties } from "react";
+import { RawStyle } from "@/components/ui/RawStyle";
 import { Container } from "@/components/layout/Container";
 import { SITE_CONFIG } from "@/lib/constants";
 
@@ -381,7 +382,7 @@ export function CtaBanner({
         </div>
       </Container>
 
-      <style>{GET_STARTED_CSS}</style>
+      <RawStyle css={GET_STARTED_CSS} />
     </section>
   );
 }

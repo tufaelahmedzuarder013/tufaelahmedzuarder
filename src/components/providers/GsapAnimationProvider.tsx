@@ -16,6 +16,29 @@ interface GsapAnimationProviderProps {
 }
 
 /**
+ * React sets an internal `__reactFiber$` key on DOM nodes it has hydrated (or created).
+ * Server-rendered nodes that are still waiting for hydration (e.g. inside next/dynamic
+ * sections) do not have it yet. Touching them early causes hydration mismatch errors.
+ */
+function isHydrated(el: HTMLElement): boolean {
+  return Object.keys(el).some((key) => key.startsWith("__reactFiber$"));
+}
+
+/**
+ * React leaves `<!--$?-->` (pending) or `<!--$!-->` (errored) comment markers for Suspense
+ * boundaries that have not been hydrated yet. While any exist, the page is still hydrating
+ * and GSAP must not touch the DOM.
+ */
+function hydrationPending(): boolean {
+  const walker = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
+  while (walker.nextNode()) {
+    const value = walker.currentNode.nodeValue;
+    if (value === "$?" || value === "$!") return true;
+  }
+  return false;
+}
+
+/**
  * Applies a smooth scroll-driven highlight to a paragraph without mutating its DOM or text nodes,
  * preventing React hydration mismatch errors.
  */
@@ -23,6 +46,7 @@ function processParagraphHighlight(
   p: HTMLElement,
   triggers: ScrollTrigger[]
 ): void {
+  if (!isHydrated(p)) return;
   if (p.getAttribute("data-gsap-processed") === "true") return;
 
   // Skip excluded elements: navigation, footer, buttons, client reviews, dark impact sections, or elements with data-no-gsap
@@ -127,7 +151,15 @@ export function GsapAnimationProvider({ children }: GsapAnimationProviderProps) 
     const processedElements: HTMLElement[] = [];
 
     // Helper to scan and process paragraphs and headings safely
+    // Give React time to finish hydrating lazy sections before touching any DOM
+    let hydrationSettled = false;
+    const settleTimer = setTimeout(() => {
+      hydrationSettled = true;
+    }, 2500);
+
     const scanAll = () => {
+      if (!hydrationSettled || hydrationPending()) return;
+
       // A. Process paragraphs
       const paragraphs = document.querySelectorAll<HTMLElement>(
         "main p:not([data-no-gsap]), p:not([data-no-gsap])"
@@ -148,6 +180,7 @@ export function GsapAnimationProvider({ children }: GsapAnimationProviderProps) 
 
       headings.forEach((heading) => {
         if (heading.getAttribute("data-gsap-processed") === "true") return;
+        if (!isHydrated(heading)) return;
         if (
           heading.closest(
             ".cta-banner-dark, .about-dark-impact, .client-reviews-section, .hero-section, .services-hero-section"
@@ -185,17 +218,13 @@ export function GsapAnimationProvider({ children }: GsapAnimationProviderProps) 
     scanAll();
 
     // Re-scan after App Router route transitions and refresh ScrollTrigger
-    const refreshTimers = [
+    // Rescan a few times so lazily hydrated sections (next/dynamic) get processed once React has hydrated them
+    const refreshTimers = [150, 500, 1500, 3000, 6000].map((delay) =>
       setTimeout(() => {
         scanAll();
         ScrollTrigger.refresh();
-      }, 150),
-      setTimeout(() => {
-        scanAll();
-        ScrollTrigger.refresh();
-      }, 500),
-      setTimeout(() => ScrollTrigger.refresh(), 1500),
-    ];
+      }, delay)
+    );
 
     if (typeof document !== "undefined" && document.fonts) {
       document.fonts.ready.then(() => {
@@ -215,6 +244,7 @@ export function GsapAnimationProvider({ children }: GsapAnimationProviderProps) 
 
     return () => {
       if (resizeTimer) clearTimeout(resizeTimer);
+      clearTimeout(settleTimer);
       window.removeEventListener("resize", onWindowResize);
       refreshTimers.forEach(clearTimeout);
       triggers.forEach((t) => t.kill());
