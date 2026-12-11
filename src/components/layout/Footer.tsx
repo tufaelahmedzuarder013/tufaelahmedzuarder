@@ -49,6 +49,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/experience" className="!text-white/85 hover:!text-[#F75B00] transition-colors duration-200">
+                  Experience
+                </Link>
+              </li>
+              <li>
                 <Link href="/services" className="!text-white/85 hover:!text-[#F75B00] transition-colors duration-200">
                   Process
                 </Link>
